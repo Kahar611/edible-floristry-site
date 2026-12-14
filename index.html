@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ATELIER FLORA — Съедобная флористика: искусство вкусного подарка</title>
+  <meta name="description" content="Творческий бизнес-проект и авторская студия съедобной флористики: корпусные муссовые десерты, клубника в бельгийском шоколаде, гастро-крафт и интерактивные 3D-композиции." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#sec-intro" class="brand" aria-label="Atelier Flora — в начало">
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="22" cy="22" r="16.5" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2.5" />
+            <path d="M22 6.5C23.5 9.5 23.5 11.5 22 13C20.5 11.5 20.5 9.5 22 6.5Z" fill="currentColor" opacity="0.7" />
+          </svg>
+          <span class="brand-monogram">AF</span>
+        </span>
+        <span class="brand-text">
+          <strong>ATELIER FLORA</strong>
+          <small>мастерская съедобной флористики</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#sec-relevance">Актуальность</a>
+        <a href="#sec-collection">Коллекция</a>
+        <a href="#sec-builder">Конструктор</a>
+        <a href="#sec-roadmap">План 14 дней</a>
+        <a href="#sec-finance">Финмодель</a>
+        <a href="#sec-risks">Риски</a>
+        <a href="#sec-marketing">Маркетинг</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon-pill" id="boardModeBtn" type="button" aria-pressed="false" title="Режим презентации для интерактивной доски">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="1.5"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+          </svg>
+          <span>Режим доски</span>
+        </button>
+
+        <button class="btn-icon-pill btn-fullscreen" id="fullscreenBtn" type="button" title="Открыть на весь экран" aria-label="Открыть на весь экран">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-crimson btn-sm" type="button" data-open-order>
+          <span>Заказать</span>
+          <span class="cart-pill" id="cartCount" hidden>0</span>
+        </button>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE / TOUCH DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="Навигация по разделам">
+      <a href="#sec-intro">01 • Вступление</a>
+      <a href="#sec-relevance">02 • Актуальность и сравнение</a>
+      <a href="#sec-collection">03 • Коллекция и форматы</a>
+      <a href="#sec-builder">04 • Инновации и конструктор</a>
+      <a href="#sec-roadmap">05 • План запуска (14 дней)</a>
+      <a href="#sec-finance">06 • Финмодель и реалистичность</a>
+      <a href="#sec-risks">07 • Риски и поводы</a>
+      <a href="#sec-marketing">08 • Маркетинг и заключение</a>
+      <button class="btn btn-outline btn-full" id="mobileBoardBtn" type="button">Режим презентации (слайды)</button>
+      <button class="btn btn-crimson btn-full" type="button" data-open-order>Оформить заказ</button>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- 01. HERO / ВСТУПЛЕНИЕ -->
+    <section class="page-section hero-section" id="sec-intro" data-section-title="01 / 08 • Вступление">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="folio-kicker gsap-hero">
+            <span>Творческий бизнес-проект</span>
+            <span class="kicker-sep" aria-hidden="true">/</span>
+            <span>Суммативная работа №2</span>
+          </p>
+
+          <h1 class="hero-title gsap-hero">
+            Съедобная
+            <span class="text-crimson">флористика</span>
+            <em class="hero-italic">искусство вкусного подарка</em>
+          </h1>
+
+          <p class="hero-lead gsap-hero">
+            Живые цветы вянут через 3–5 дней — наш букет съедят без остатка. Авторские композиции из свежей клубники в бельгийском шоколаде Callebaut, корпусных муссовых десертов, выдержанных сыров, экзотических фруктов и зефира ручной работы.
+          </p>
+
+          <div class="hero-note gsap-hero">
+            <span class="note-label">Цель проекта</span>
+            <p>Создать востребованный, эстетичный и прибыльный мини-бизнес авторских подарков ручной работы с запуском за 14 дней и быстрой окупаемостью.</p>
+          </div>
+
+          <div class="hero-cta gsap-hero">
+            <a href="#sec-collection" class="btn btn-ink">Смотреть коллекцию</a>
+            <a href="#sec-builder" class="btn btn-outline">Собрать подарок</a>
+          </div>
+
+          <dl class="hero-ledger gsap-hero">
+            <div class="ledger-item">
+              <dt>2–3 часа</dt>
+              <dd>сборка строго перед вручением</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>от 10 000 ₸</dt>
+              <dd>3 линейки и 6 авторских сетов</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>40% маржа</dt>
+              <dd>окупаемость уже с 5 заказов</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- INTERACTIVE 3D SHOWCASE -->
+        <div class="hero-stage-wrap gsap-hero">
+          <figure class="stage-3d-card" id="stage3dCard">
+            <div class="stage-topbar">
+              <span class="stage-status">МАКЕТ 360° • ВРАЩАЙТЕ МЫШЬЮ</span>
+              <div class="stage-view-switch" role="tablist" aria-label="Выбор 3D-модели">
+                <button type="button" class="model-tab is-active" data-model="bouquet">Букет</button>
+                <button type="button" class="model-tab" data-model="entremet">Бокс Entremet</button>
+                <button type="button" class="model-tab" data-model="gastro">Гастро + QR</button>
+              </div>
+            </div>
+
+            <div class="canvas-viewport" id="canvasViewport">
+              <canvas id="hero3dCanvas" aria-label="Интерактивная 3D-модель съедобного букета"></canvas>
+              <div class="stage-fallback" id="stageFallback" hidden>
+                <img src="assets/entremet.jpg" alt="Авторская композиция Atelier Flora" />
+              </div>
+            </div>
+
+            <figcaption class="stage-footer">
+              <div class="stage-caption">
+                <span class="stage-model-tag" id="stageModelTag">ХИТ СЕЗОНА • 3D</span>
+                <strong id="stageModelName">Шоколадно-ягодный букет</strong>
+                <small id="stageModelDesc">Клубника в бельгийском шоколаде, фисташка, сусальное золото 24К и эвкалипт</small>
+              </div>
+              <div class="stage-btn-group">
+                <button type="button" class="stage-ctrl-btn" id="zoomIn3d" aria-label="Приблизить 3D">+</button>
+                <button type="button" class="stage-ctrl-btn" id="zoomOut3d" aria-label="Отдалить 3D">−</button>
+                <button type="button" class="stage-ctrl-btn is-active" id="autoRotateBtn" aria-pressed="true">Авто</button>
+                <button type="button" class="stage-ctrl-btn" id="reset3dBtn">Сброс</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. АКТУАЛЬНОСТЬ И ЧЕСТНОЕ СРАВНЕНИЕ -->
+    <section class="page-section" id="sec-relevance" data-section-title="02 / 08 • Актуальность">
+      <div class="container">
+        <div class="section-split-intro">
+          <div class="section-heading-block reveal-up">
+            <p class="section-index">№ 01 — Актуальность проекта</p>
+            <h2 class="display-heading">Почему съедобные букеты вытесняют классические</h2>
+            <p class="section-lead">
+              Обычные цветы стоят как хороший ужин, но через несколько дней отправляются в мусор. Современный покупатель выбирает подарок, который эффектно выглядит в кадре и радует вкусом.
+            </p>
+
+            <div class="versus-ledger">
+              <div class="versus-col">
+                <span class="versus-label">Обычный букет</span>
+                <strong class="versus-big">3–5 дней</strong>
+                <p>вянет, требует вазы и воды, быстро теряет вид</p>
+              </div>
+              <div class="versus-col versus-col-accent">
+                <span class="versus-label">Съедобный букет</span>
+                <strong class="versus-big text-crimson">100% пользы</strong>
+                <p>живой восторг, вкусная дегустация и память на фото</p>
+              </div>
+            </div>
+
+            <div class="editorial-list">
+              <div class="editorial-list-row">
+                <span class="row-num">01</span>
+                <div>
+                  <strong>Популярность в Reels и TikTok</strong>
+                  <p>Необычную композицию фотографируют до того, как пробуют — отметки гостей приводят новых заказчиков органически.</p>
+                </div>
+              </div>
+              <div class="editorial-list-row">
+                <span class="row-num">02</span>
+                <div>
+                  <strong>Стабильный спрос весь год</strong>
+                  <p>Дни рождения, выписки, свадьбы, День учителя, 14 февраля, 8 Марта и корпоративные поводы.</p>
+                </div>
+              </div>
+              <div class="editorial-list-row">
+                <span class="row-num">03</span>
+                <div>
+                  <strong>Уход от одноразовых шаблонов</strong>
+                  <p>Персональный состав под вкус конкретного человека вместо стандартной охапки из цветочного киоска.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="editorial-figure reveal-up">
+            <div class="editorial-photo-frame">
+              <img src="assets/exotic.jpg" alt="Экзотический фруктово-цветочный съедобный букет" loading="lazy" />
+            </div>
+            <figcaption class="figure-caption">
+              <span>Пример сборки № 04</span>
+              <p>Свежее манго, маракуйя, инжир, виноград и белые розы в плотном чёрном крафте.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Detailed Comparison Table -->
+        <div class="compare-ledger reveal-up" id="comparison">
+          <div class="compare-col">
+            <h3 class="compare-title">Обычный цветочный букет</h3>
+            <ul>
+              <li>Стоит как хороший ужин, но начинает увядать уже через 3–5 дней.</li>
+              <li>«Как у всех» — предсказуемый шаблон, который давно перестал удивлять.</li>
+              <li>Требует вазы, подрезки и смены воды, а через неделю выбрасывается.</li>
+              <li>Часто собирается заранее из цветов, долго простоявших в холодильнике.</li>
+            </ul>
+          </div>
+
+          <div class="compare-col compare-col-winner">
+            <h3 class="compare-title">Композиция Atelier Flora</h3>
+            <ul>
+              <li>Вызывает искренний восторг ещё до того, как с коробки снимут атласную ленту.</li>
+              <li>100% реальной пользы: корпусные десерты, Callebaut, выдержанные сыры и фрукты.</li>
+              <li>Не требует вазы — становится центром праздничного стола и расходится по Stories.</li>
+              <li>Собирается вручную под конкретный заказ за 2–3 часа до вручения.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. ПРОДУКТ, ЛИНЕЙКИ И ВИТРИНА -->
+    <section class="page-section" id="sec-collection" data-section-title="03 / 08 • Продукт и коллекция">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">№ 02 — Продукт и ассортимент</p>
+            <h2 class="display-heading">Больше, чем просто букет</h2>
+          </div>
+          <p class="section-lead">
+            Три базовые линейки от 10 000 ₸ под любой бюджет и шесть готовых авторских сетов. Каждая работа собирается в день доставки.
+          </p>
+        </div>
+
+        <!-- 3 Core Lineups Menu Strip -->
+        <div class="lineups-strip reveal-up">
+          <div class="lineup-item">
+            <div class="lineup-head">
+              <span class="lineup-tag">Линейка 01</span>
+              <strong class="lineup-price">от 10 000 ₸</strong>
+            </div>
+            <h3>«Сладкий хит»</h3>
+            <p>Клубника в бельгийском шоколаде Callebaut, корпусные конфеты и французские макаронс.</p>
+          </div>
+          <div class="lineup-item">
+            <div class="lineup-head">
+              <span class="lineup-tag">Линейка 02</span>
+              <strong class="lineup-price">от 15 000 ₸</strong>
+            </div>
+            <h3>«Гастро-крафт»</h3>
+            <p>Выдержанные сыры пармезан и бри, спелый инжир, виноград, орехи и свежий розмарин.</p>
+          </div>
+          <div class="lineup-item">
+            <div class="lineup-head">
+              <span class="lineup-tag">Линейка 03</span>
+              <strong class="lineup-price">от 12 000 ₸</strong>
+            </div>
+            <h3>«Витаминный микс»</h3>
+            <p>Экзотические фрукты, сочные ягоды, гранат и нежные цветы из яблочно-ягодного зефира.</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar & 6-Product Atelier Catalog -->
+        <div class="catalog-header reveal-up" id="collection">
+          <h3>Витрина Atelier Flora</h3>
+          <div class="filter-bar" role="tablist" aria-label="Фильтр коллекции">
+            <button class="filter-btn is-active" type="button" data-filter="all">Все форматы</button>
+            <button class="filter-btn" type="button" data-filter="desserts">Корпусные десерты</button>
+            <button class="filter-btn" type="button" data-filter="gastro">Сыры &amp; Гастро</button>
+            <button class="filter-btn" type="button" data-filter="fruits">Фрукты &amp; Ягоды</button>
+            <button class="filter-btn" type="button" data-filter="zephyr">Зефир &amp; Моти</button>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="collectionGrid">
+          <article class="product-card reveal-up" data-category="desserts" data-name="Entremet Gold Box" data-price="18900">
+            <div class="product-media">
+              <img src="assets/entremet.jpg" alt="Корпусные муссовые десерты Entremet Gold Box" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Корпусные десерты</span>
+              <div class="product-top">
+                <h4>Entremet Gold Box</h4>
+                <span class="product-price">18 900 ₸</span>
+              </div>
+              <p>Шесть авторских муссовых пирожных с зеркальной шоколадной, карамельной и малиновой глазурью и сусальным золотом.</p>
+              <div class="product-meta">Повод: свидание, подарок учителю, VIP</div>
+              <button class="btn btn-outline btn-full select-product" type="button">Выбрать в заказ</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal-up" data-category="desserts" data-name="Privé Bonbons &amp; Macarons" data-price="16500">
+            <div class="product-media">
+              <img src="assets/bonbons.jpg" alt="Корпусные шоколадные конфеты и макаронс" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Бонбоны &amp; Макаронс</span>
+              <div class="product-top">
+                <h4>Privé Bonbons &amp; Macarons</h4>
+                <span class="product-price">16 500 ₸</span>
+              </div>
+              <p>Корпусные конфеты-бонбоны из Callebaut с ручной росписью и воздушные французские макаронс в чёрной коробке с лентой.</p>
+              <div class="product-meta">Повод: день рождения, благодарность</div>
+              <button class="btn btn-outline btn-full select-product" type="button">Выбрать в заказ</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal-up" data-category="gastro" data-name="Gourmet Craft" data-price="21900">
+            <div class="product-media">
+              <img src="assets/cheese.jpg" alt="Сырно-ореховый гастро-букет Gourmet Craft" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Гастро-крафт</span>
+              <div class="product-top">
+                <h4>Gourmet Craft</h4>
+                <span class="product-price">21 900 ₸</span>
+              </div>
+              <p>Выдержанный пармезан и бри, спелый инжир, жареные фисташки, миндаль, тёмный виноград и свежий розмарин в чёрном крафте.</p>
+              <div class="product-meta">Повод: для мужчин, руководителей, юбилей</div>
+              <button class="btn btn-outline btn-full select-product" type="button">Выбрать в заказ</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal-up" data-category="fruits" data-name="Exotic Fresh" data-price="24900">
+            <div class="product-media">
+              <img src="assets/exotic.jpg" alt="Экзотический фруктово-цветочный букет Exotic Fresh" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Экзотика &amp; Розы</span>
+              <div class="product-top">
+                <h4>Exotic Fresh</h4>
+                <span class="product-price">24 900 ₸</span>
+              </div>
+              <p>Сочное манго, маракуйя, инжир, виноград, малина и живые белые розы в дизайнерском чёрно-золотом крафте.</p>
+              <div class="product-meta">Повод: торжество, выписка, учителю</div>
+              <button class="btn btn-outline btn-full select-product" type="button">Выбрать в заказ</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal-up" data-category="zephyr" data-name="Zephyr &amp; Mochi Couture" data-price="17900">
+            <div class="product-media">
+              <img src="assets/zephyr.jpg" alt="Зефирофлористика и японские моти" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Зефирофлористика</span>
+              <div class="product-top">
+                <h4>Zephyr &amp; Mochi Couture</h4>
+                <span class="product-price">17 900 ₸</span>
+              </div>
+              <p>Нежные цветы из натурального яблочно-ягодного зефира, японские моти, свежая малина и акценты пищевого золота.</p>
+              <div class="product-meta">Повод: 8 Марта, маме, подруге</div>
+              <button class="btn btn-outline btn-full select-product" type="button">Выбрать в заказ</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal-up" data-category="fruits" data-name="Ruby Berry &amp; Pomegranate" data-price="15900">
+            <div class="product-media">
+              <img src="assets/berry.jpg" alt="Ягодно-гранатовый букет с цитрусами" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Витаминный микс</span>
+              <div class="product-top">
+                <h4>Ruby Berry &amp; Pomegranate</h4>
+                <span class="product-price">15 900 ₸</span>
+              </div>
+              <p>Спелый гранат, ежевика, малина, инжир, красный апельсин и ароматный розмарин — максимум пользы и сочный кадр.</p>
+              <div class="product-meta">Повод: коллегам, врачам, без повода</div>
+              <button class="btn btn-outline btn-full select-product" type="button">Выбрать в заказ</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ИННОВАЦИОННОСТЬ И ОНЛАЙН-КОНСТРУКТОР -->
+    <section class="page-section" id="sec-builder" data-section-title="04 / 08 • Инновационность и конструктор">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">№ 03 — Инновационность</p>
+            <h2 class="display-heading">Персональная сборка в 3 шага и видео-QR</h2>
+          </div>
+          <p class="section-lead">
+            Мы соединили ремесленную фуд-флористику с удобным сервисом: клиент сам собирает сет, видит цену и прикрепляет личное видеопоздравление по QR-коду.
+          </p>
+        </div>
+
+        <div class="innovation-grid reveal-up">
+          <div class="inno-item">
+            <span class="inno-num">01</span>
+            <h3>Гибрид «2 в 1»</h3>
+            <p>Эстетика авторского букета сочетается с гастрономическим дегустационным сетом.</p>
+          </div>
+          <div class="inno-item">
+            <span class="inno-num">02</span>
+            <h3>Конструктор за 3 клика</h3>
+            <p>Состав, размер и упаковка выбираются наглядно, а итоговая цена пересчитывается сразу.</p>
+          </div>
+          <div class="inno-item">
+            <span class="inno-num">03</span>
+            <h3>Живая QR-открытка</h3>
+            <p>На ленте букета крепится бумажная бирка с QR-кодом, который открывает видеопоздравление.</p>
+          </div>
+          <div class="inno-item">
+            <span class="inno-num">04</span>
+            <h3>Эко-крафт без пластика</h3>
+            <p>Плотная дизайнерская бумага и деревянные шпажки вместо пластиковой флористической губки.</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE ORDER SHEET / BUILDER -->
+        <div class="builder-sheet reveal-up" id="builder">
+          <div class="builder-controls">
+            <div class="control-group">
+              <span class="control-title">1. Основа композиции</span>
+              <div class="option-pills" data-group="base">
+                <button type="button" class="pill-cream is-active" data-value="Корпусные десерты Entremet" data-add="18900" data-img="assets/entremet.jpg" data-model="entremet">Корпусные десерты</button>
+                <button type="button" class="pill-cream" data-value="Бонбоны &amp; Макаронс" data-add="16500" data-img="assets/bonbons.jpg" data-model="bouquet">Бонбоны &amp; Макаронс</button>
+                <button type="button" class="pill-cream" data-value="Сырный гастро-крафт" data-add="21900" data-img="assets/cheese.jpg" data-model="gastro">Сырный гастро-крафт</button>
+                <button type="button" class="pill-cream" data-value="Экзотик-фрукты и розы" data-add="24900" data-img="assets/exotic.jpg" data-model="bouquet">Экзотика &amp; Розы</button>
+                <button type="button" class="pill-cream" data-value="Зефирофлористика &amp; Моти" data-add="17900" data-img="assets/zephyr.jpg" data-model="bouquet">Зефир &amp; Моти</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-title">2. Размер и масштаб</span>
+              <div class="option-pills" data-group="size">
+                <button type="button" class="pill-cream" data-value="S • Комплимент" data-mult="0.85">S • Комплимент</button>
+                <button type="button" class="pill-cream is-active" data-value="M • Классика" data-mult="1">M • Классика</button>
+                <button type="button" class="pill-cream" data-value="L • Вау-масштаб" data-mult="1.35">L • Вау-масштаб</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-title">3. Подача и упаковка</span>
+              <div class="option-pills" data-group="wrap">
+                <button type="button" class="pill-cream is-active" data-value="Матовый чёрный крафт" data-extra="0">Матовый чёрный крафт</button>
+                <button type="button" class="pill-cream" data-value="Премиум-бокс с атласным бантом" data-extra="2000">Премиум-бокс (+2 000 ₸)</button>
+                <button type="button" class="pill-cream" data-value="Плетёная корзина" data-extra="3500">Плетёная корзина (+3 500 ₸)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-title">4. Штрихи и текст для QR-открытки</span>
+              <div class="check-grid">
+                <label class="check-tile-cream">
+                  <input type="checkbox" value="Сусальное пищевое золото 24К" data-extra="1500" checked />
+                  <span>Пищевое золото 24К <em>+1 500 ₸</em></span>
+                </label>
+                <label class="check-tile-cream">
+                  <input type="checkbox" value="Персональная открытка luxury" data-extra="0" checked />
+                  <span>Открытка luxury <em>В подарок</em></span>
+                </label>
+                <label class="check-tile-cream">
+                  <input type="checkbox" value="Защитная слюда и термо-пакет" data-extra="500" />
+                  <span>Термо-упаковка <em>+500 ₸</em></span>
+                </label>
+              </div>
+
+              <div class="qr-input-row">
+                <label class="qr-field">
+                  <span>Текст для QR-открытки (видеопоздравление)</span>
+                  <input type="text" id="qrGreetingInput" maxlength="60" value="С днём рождения! Пусть каждый день будет сладким." placeholder="Напишите поздравление для получателя..." />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-preview">
+            <div class="preview-image-wrap">
+              <img id="builderImg" src="assets/entremet.jpg" alt="Превью собранного подарка" />
+              <div class="qr-tag-overlay" id="qrTagPreview">
+                <span class="qr-tag-top">ОТКРОЙ МЕНЯ</span>
+                <canvas id="builderQrCanvas" width="76" height="76" aria-label="Превью QR-открытки"></canvas>
+                <span class="qr-tag-bottom" id="qrTagText">Видеопоздравление</span>
+              </div>
+            </div>
+            <div class="preview-info">
+              <p class="section-index">Бланк вашей сборки</p>
+              <h3 id="builderTitle">Корпусные десерты Entremet</h3>
+              <p id="builderSummary" class="preview-summary"></p>
+              <div class="preview-price-row">
+                <div>
+                  <small>Итоговая стоимость</small>
+                  <strong id="builderPrice">20 400 ₸</strong>
+                </div>
+                <button class="btn btn-crimson" id="builderOrderBtn" type="button">Заказать сборку</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. ПЛАН ЗАПУСКА (14 ДНЕЙ) И СТАНДАРТЫ СВЕЖЕСТИ -->
+    <section class="page-section" id="sec-roadmap" data-section-title="05 / 08 • План запуска (14 дней)">
+      <div class="container">
+        <div class="roadmap-layout">
+          <div class="roadmap-column reveal-up">
+            <p class="section-index">№ 04 — Дорожная карта</p>
+            <h2 class="display-heading">План запуска <span class="text-crimson">(14 дней)</span></h2>
+            <p class="section-lead">Пошаговый путь от первых тренировочных сборок до приёма предзаказов с бюджетом 25 000 ₸.</p>
+
+            <div class="timeline-stack">
+              <div class="timeline-step">
+                <div class="step-num-col">01</div>
+                <div class="step-box">
+                  <strong>Дни 1–4 • Обучение и тесты</strong>
+                  <p>Освоение темперирования бельгийского шоколада, колористики, фуд-дизайна и тестовые сборки.</p>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="step-num-col">02</div>
+                <div class="step-box">
+                  <strong>Дни 5–8 • Стерильная зона и закупка (25 000 ₸)</strong>
+                  <p>Организация рабочей зоны дома, покупка термометра, инвентаря, крафта, деревянных шпажек и лент.</p>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="step-num-col">03</div>
+                <div class="step-box">
+                  <strong>Дни 9–11 • Фотосессия и витрина</strong>
+                  <p>Съёмка 5 тестовых композиций при дневном свете, оформление портфолио и запуск витрины в Instagram и Telegram.</p>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="step-num-col">04</div>
+                <div class="step-box">
+                  <strong>Дни 12–14 • Старт продаж</strong>
+                  <p>Приём первых заказов по 100% предоплате среди знакомых, одноклассников, учителей и локальной аудитории.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-column reveal-up" id="process">
+            <div class="process-photo-card">
+              <img src="assets/bonbons.jpg" alt="Сборка бокса ручной работы" loading="lazy" />
+            </div>
+
+            <div class="process-cards-stack">
+              <p class="section-index">Стандарт свежести мастерской</p>
+              <article class="process-row">
+                <span class="step-num-inline">01</span>
+                <div>
+                  <h3>Закупка в день праздника</h3>
+                  <p>Свежие ягоды, фрукты и сыры закупаются утром в день вручения строго под заказ — без витринных остатков.</p>
+                </div>
+              </article>
+              <article class="process-row">
+                <span class="step-num-inline">02</span>
+                <div>
+                  <h3>Ювелирная ручная сборка</h3>
+                  <p>Темперирование шоколада, роспись десертов и сборка в одноразовых пищевых перчатках на чистой поверхности.</p>
+                </div>
+              </article>
+              <article class="process-row">
+                <span class="step-num-inline">03</span>
+                <div>
+                  <h3>Точный холод +4…+6 °C</h3>
+                  <p>Готовая композиция выдерживается при правильной температуре, закрывается слюдой и доставляется к назначенному часу.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. ФИНАНСОВАЯ МОДЕЛЬ, ПРИБЫЛЬНОСТЬ И РЕАЛИСТИЧНОСТЬ -->
+    <section class="page-section" id="sec-finance" data-section-title="06 / 08 • Финмодель и реалистичность">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">№ 05 — Прибыльность и реалистичность</p>
+            <h2 class="display-heading">Честная юнит-экономика и окупаемость</h2>
+          </div>
+          <p class="section-lead">
+            Прозрачный расчёт без выдуманной «100% маржи»: учтены продукты (6 500 ₸), упаковка (1 500 ₸) и доставка/продвижение (1 000 ₸).
+          </p>
+        </div>
+
+        <div class="finance-grid">
+          <div class="finance-ledger reveal-up">
+            <div class="kpi-row-2">
+              <div class="kpi-cell">
+                <span class="kpi-label">Средний чек</span>
+                <strong class="kpi-value count-up" data-target="15000" data-suffix=" ₸">15 000 ₸</strong>
+                <small>расходы: 9 000 ₸ (60%)</small>
+              </div>
+              <div class="kpi-cell kpi-cell-crimson">
+                <span class="kpi-label">Прибыль с 1 букета</span>
+                <strong class="kpi-value text-crimson count-up" data-target="6000" data-suffix=" ₸">6 000 ₸</strong>
+                <small>реалистичная маржа 40%</small>
+              </div>
+            </div>
+
+            <div class="kpi-breakeven">
+              <div>
+                <span class="kpi-label">Стартовые вложения</span>
+                <strong class="kpi-value-sm">25 000 ₸</strong>
+              </div>
+              <div class="kpi-arrow" aria-hidden="true">→</div>
+              <div>
+                <span class="kpi-label">Окупаемость</span>
+                <strong class="kpi-value-sm text-crimson">С 5 заказов</strong>
+              </div>
+            </div>
+
+            <div class="kpi-interactive">
+              <div class="calc-header">
+                <span class="kpi-label">План нагрузки: <strong id="calcOrdersLabel" class="text-crimson">15 заказов / мес</strong></span>
+                <span class="calc-hint">Двигайте ползунок</span>
+              </div>
+              <input type="range" id="ordersRange" min="5" max="30" value="15" step="1" aria-label="Количество заказов в месяц" />
+              <div class="calc-results">
+                <div>
+                  <strong class="kpi-value" id="calcRevenue">225 000 ₸</strong>
+                  <small>выручка в месяц</small>
+                </div>
+                <div class="calc-divider"></div>
+                <div>
+                  <strong class="kpi-value text-crimson" id="calcProfit">90 000 ₸</strong>
+                  <small>чистая прибыль в месяц</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="realism-column reveal-up">
+            <h3 class="realism-title">Почему модель реальна для школьника</h3>
+            <div class="realism-list">
+              <div class="realism-row">
+                <div class="realism-badge">Домашняя кухня</div>
+                <div class="realism-text">Без аренды помещения, с соблюдением чистоты и санитарных норм.</div>
+              </div>
+              <div class="realism-row">
+                <div class="realism-badge badge-crimson">100% предоплата</div>
+                <div class="realism-text">Продукты закупаются строго под заказ — без списаний и кассовых разрывов.</div>
+              </div>
+              <div class="realism-row">
+                <div class="realism-badge">Старт 25 000 ₸</div>
+                <div class="realism-text">Доступный порог входа: базовый инвентарь, термометр и крафт-упаковка.</div>
+              </div>
+              <div class="realism-row">
+                <div class="realism-badge">3–4 заказа в нед.</div>
+                <div class="realism-text">Гибкий график: сборку по выходным легко совмещать с учёбой.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. ЗОНЫ КОНТРОЛЯ (РИСКИ И РЕШЕНИЯ) + ПОВОДЫ -->
+    <section class="page-section" id="sec-risks" data-section-title="07 / 08 • Риски и поводы">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">№ 06 — Зоны контроля</p>
+            <h2 class="display-heading">Риски и управление качеством</h2>
+          </div>
+          <p class="section-lead">
+            Рабочий бизнес-проект заранее просчитывает слабые места и держит готовое решение на каждый риск.
+          </p>
+        </div>
+
+        <div class="risks-grid reveal-up">
+          <article class="risk-card">
+            <div class="risk-num">01</div>
+            <div class="risk-body">
+              <span class="risk-tag">Свежесть</span>
+              <h3>Короткий срок хранения ягод</h3>
+              <p class="risk-solution"><strong>Решение:</strong> закупка продуктов утром в день сборки и выдача клиенту в течение 2 часов.</p>
+            </div>
+          </article>
+
+          <article class="risk-card">
+            <div class="risk-num">02</div>
+            <div class="risk-body">
+              <span class="risk-tag">Спрос</span>
+              <h3>Летняя сезонность</h3>
+              <p class="risk-solution"><strong>Решение:</strong> акцент на дни рождения, свадьбы, выписки и недорогие мини-комплименты.</p>
+            </div>
+          </article>
+
+          <article class="risk-card">
+            <div class="risk-num">03</div>
+            <div class="risk-body">
+              <span class="risk-tag">Логистика</span>
+              <h3>Хрупкость при доставке</h3>
+              <p class="risk-solution"><strong>Решение:</strong> жёсткие транспортные короба, плотная фиксация шпажек и защитная слюда.</p>
+            </div>
+          </article>
+
+          <article class="risk-card">
+            <div class="risk-num">04</div>
+            <div class="risk-body">
+              <span class="risk-tag">Гигиена</span>
+              <h3>Санитарные требования</h3>
+              <p class="risk-solution"><strong>Решение:</strong> работа в одноразовых перчатках, термосумки (+4…+6 °C) и сертификаты качества.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="occasions-block reveal-up" id="occasions">
+          <p class="section-index">Один формат — четыре сценария подарка</p>
+          <div class="occasions-grid">
+            <article class="occasion-card">
+              <span class="occasion-tag">Для неё</span>
+              <h3>Романтика и восторг</h3>
+              <p>Корпусные десерты с зеркальной глазурью, зефирные розы или бонбоны в золоте работают сильнее 101 розы.</p>
+            </article>
+            <article class="occasion-card">
+              <span class="occasion-tag">Для него</span>
+              <h3>Статусный гастро-подарок</h3>
+              <p>Сырно-ореховый букет в чёрном крафте с инжиром, фисташками и розмарином — вкусно и солидно.</p>
+            </article>
+            <article class="occasion-card">
+              <span class="occasion-tag">Учителям и врачам</span>
+              <h3>Благодарность со вкусом</h3>
+              <p>Среди десятков одинаковых букетов фруктово-десертная композиция выделится сразу и порадует весь коллектив.</p>
+            </article>
+            <article class="occasion-card">
+              <span class="occasion-tag">B2B и торжества</span>
+              <h3>Главный кадр праздника</h3>
+              <p>Корпоративные комплименты, свадьбы и выписки: эффектная композиция остаётся в центре внимания и на фото гостей.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. МАРКЕТИНГ, ПРОДАЖИ И ЗАКЛЮЧЕНИЕ -->
+    <section class="page-section" id="sec-marketing" data-section-title="08 / 08 • Маркетинг и заключение">
+      <div class="container">
+        <div class="marketing-split reveal-up">
+          <div class="marketing-left">
+            <p class="section-index">№ 07 — Маркетинг и продажи</p>
+            <h2 class="display-heading">Как мы привлекаем первых клиентов</h2>
+            <div class="editorial-list">
+              <div class="editorial-list-row">
+                <span class="row-num">01</span>
+                <div>
+                  <strong>Короткие Reels и TikTok</strong>
+                  <p>Процесс сборки «до / после» и живые эмоции получателей дают органический охват без бюджета на рекламу.</p>
+                </div>
+              </div>
+              <div class="editorial-list-row">
+                <span class="row-num">02</span>
+                <div>
+                  <strong>Сарафанное радио и QR-визитка</strong>
+                  <p>На празднике гости сканируют QR-бирку на ленте букета и сразу переходят на страницу заказа.</p>
+                </div>
+              </div>
+              <div class="editorial-list-row">
+                <span class="row-num">03</span>
+                <div>
+                  <strong>Коллаборации с фотографами и ивентами</strong>
+                  <p>Совместные съёмки и партнёрские рекомендации с организаторами свадеб и камерных праздников.</p>
+                </div>
+              </div>
+              <div class="editorial-list-row">
+                <span class="row-num">04</span>
+                <div>
+                  <strong>Предзаказы на школьные и корпоративные даты</strong>
+                  <p>Специальные подарочные сеты ко Дню учителя, 8 Марта и выпускным вечерам.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="marketing-right">
+            <div class="conclusion-card">
+              <div>
+                <p class="section-index">№ 08 — Заключение проекта</p>
+                <h3>Проект готов к запуску</h3>
+                <ul class="conclusion-list">
+                  <li><strong>Актуальность:</strong> практичная альтернатива цветам, которые вянут за 3 дня.</li>
+                  <li><strong>Инновационность:</strong> конструктор за 3 клика, эко-крафт и видео-QR открытка.</li>
+                  <li><strong>Конкретность:</strong> 3 линейки от 10 000 ₸, старт 25 000 ₸ и план на 14 дней.</li>
+                  <li><strong>Прибыль и реалистичность:</strong> <strong>6 000 ₸</strong> с заказа, окупаемость с 5 букетов.</li>
+                </ul>
+              </div>
+
+              <div class="conclusion-cta-box">
+                <div>
+                  <strong>Благодарю за внимание!</strong>
+                  <span>Готов ответить на вопросы или собрать композицию</span>
+                </div>
+                <button class="btn btn-crimson" type="button" data-open-order>Оформить заказ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-monogram" aria-hidden="true">AF</span>
+        <div>
+          <strong>ATELIER FLORA • Мастерская съедобной флористики</strong>
+          <p>Творческий бизнес-проект • Суммативная работа по русскому языку №2</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#sec-relevance">Актуальность</a>
+        <a href="#sec-collection">Коллекция</a>
+        <a href="#sec-builder">Конструктор</a>
+        <a href="#sec-finance">Финмодель</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING SMARTBOARD / DEFENSE STEPPER DOCK -->
+  <div class="defense-dock" id="defenseDock" hidden aria-label="Панель управления для интерактивной доски">
+    <button type="button" class="dock-btn" id="dockPrevBtn" aria-label="Предыдущий раздел">← Назад</button>
+    <div class="dock-status" id="dockStatus">01 / 08 • Вступление</div>
+    <button type="button" class="dock-btn dock-btn-primary" id="dockNextBtn" aria-label="Следующий раздел">Далее →</button>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-backdrop" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Закрыть окно">×</button>
+      <div id="orderFormView">
+        <p class="section-index">Персональный заказ</p>
+        <h3 id="modalTitle">Оформление композиции</h3>
+        <div class="modal-summary-box" id="modalSummaryBox"></div>
+        <form id="orderForm" class="order-form">
+          <label>
+            <span>Ваше имя</span>
+            <input type="text" name="name" required placeholder="Например, Алина" />
+          </label>
+          <label>
+            <span>Телефон или Telegram / WhatsApp</span>
+            <input type="text" name="contact" required placeholder="+7 777 000 00 00 или @username" />
+          </label>
+          <label>
+            <span>Дата и пожелания (текст QR-открытки, вкусы)</span>
+            <textarea name="notes" rows="3" placeholder="К какому числу и времени подготовить подарок?"></textarea>
+          </label>
+          <button class="btn btn-crimson btn-full" type="submit">Подтвердить заявку</button>
+        </form>
+      </div>
+      <div id="orderSuccessView" class="order-success" hidden>
+        <div class="success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3>Заявка принята!</h3>
+        <p>Мы уже получили параметры вашей композиции и текст для QR-открытки. Мастер свяжется с вами для подтверждения деталей.</p>
+        <button class="btn btn-outline" id="resetModalBtn" type="button">Вернуться на сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
